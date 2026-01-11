@@ -1,0 +1,1 @@
+CREATE TYPE currency_type AS ENUM ('inrt', 'usdt');

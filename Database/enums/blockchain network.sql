@@ -1,0 +1,1 @@
+CREATE TYPE blockchain_network AS ENUM ('bsc', 'polygon');
