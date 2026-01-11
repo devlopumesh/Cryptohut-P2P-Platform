@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Hut | Trade, Earn & Grow</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #faf5ff 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 100%);
+        }
+        
+        .ticker-scroll {
+            animation: ticker 40s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .pulse-dot {
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .merchant-gradient {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        
+        .secure-badge {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+        
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+        }
+        
+        @media (max-width: 768px) {
+            .step-line::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Ticker Bar -->
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2 overflow-hidden">
+        <div class="ticker-scroll flex whitespace-nowrap">
+            <div class="flex items-center space-x-8 px-4">
+                <span class="text-sm font-medium"><i class="fab fa-bitcoin text-yellow-300 mr-2"></i>BTC: $67,432.50 <span class="text-green-300">↑2.34%</span></span>
+                <span class="text-sm font-medium"><i class="fab fa-ethereum text-blue-300 mr-2"></i>ETH: $3,521.20 <span class="text-green-300">↑1.87%</span></span>
+                <span class="text-sm font-medium"><span class="font-bold mr-2">INRT</span>: ₹83.00 <span class="text-green-300">Stable</span></span>
+                <span class="text-sm font-medium"><i class="fas fa-dollar-sign text-green-300 mr-2"></i>USDT: $1.00 <span class="text-gray-300">0.00%</span></span>
+                <span class="text-sm font-medium"><i class="fas fa-chart-line text-cyan-300 mr-2"></i>24h Volume: $12.5M</span>
+                <span class="text-sm font-medium"><i class="fas fa-users text-pink-300 mr-2"></i>Active Traders: 15,432</span>
+            </div>
+            <div class="flex items-center space-x-8 px-4">
+                <span class="text-sm font-medium"><i class="fab fa-bitcoin text-yellow-300 mr-2"></i>BTC: $67,432.50 <span class="text-green-300">↑2.34%</span></span>
+                <span class="text-sm font-medium"><i class="fab fa-ethereum text-blue-300 mr-2"></i>ETH: $3,521.20 <span class="text-green-300">↑1.87%</span></span>
+                <span class="text-sm font-medium"><span class="font-bold mr-2">INRT</span>: ₹83.00 <span class="text-green-300">Stable</span></span>
+                <span class="text-sm font-medium"><i class="fas fa-dollar-sign text-green-300 mr-2"></i>USDT: $1.00 <span class="text-gray-300">0.00%</span></span>
+                <span class="text-sm font-medium"><i class="fas fa-chart-line text-cyan-300 mr-2"></i>24h Volume: $12.5M</span>
+                <span class="text-sm font-medium"><i class="fas fa-users text-pink-300 mr-2"></i>Active Traders: 15,432</span>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-home text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">Crypto <span class="gradient-text">Hut</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-800 font-medium hover:text-indigo-600 transition-colors">Home</a>
+                    <a href="#trade" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Trade</a>
+                    <a href="#liquidity" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Liquidity</a>
+                    <a href="#merchant" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Merchant</a>
+                    <a href="#wallet" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Wallet</a>
+                </div>
+                
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-indigo-600 transition-colors font-medium">Login</button>
+                    <button class="btn-primary text-white px-5 py-2.5 rounded-xl font-medium">Sign Up</button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-600 hover:text-indigo-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-white z-50 md:hidden">
+            <div class="p-4">
+                <div class="flex justify-between items-center mb-8">
+                    <span class="text-xl font-bold gradient-text">Menu</span>
+                    <button id="closeMenuBtn" class="text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col space-y-4">
+                    <a href="#" class="text-lg py-3 border-b border-gray-100 text-gray-800 font-medium">Home</a>
+                    <a href="#trade" class="text-lg py-3 border-b border-gray-100 text-gray-600">Trade</a>
+                    <a href="#liquidity" class="text-lg py-3 border-b border-gray-100 text-gray-600">Liquidity</a>
+                    <a href="#merchant" class="text-lg py-3 border-b border-gray-100 text-gray-600">Merchant</a>
+                    <a href="#wallet" class="text-lg py-3 border-b border-gray-100 text-gray-600">Wallet</a>
+                    <div class="pt-4 space-y-3">
+                        <button class="w-full py-3 border-2 border-gray-200 rounded-xl font-medium">Login</button>
+                        <button class="w-full py-3 btn-primary text-white rounded-xl font-medium">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-[90vh] flex items-center relative overflow-hidden">
+        <!-- Background Decorations -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-pink-200/20 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center space-x-2 bg-white border border-indigo-100 rounded-full px-4 py-2 mb-6 shadow-sm">
+                        <span class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+                        <span class="text-sm text-gray-600 font-medium">Secure P2P Trading Platform</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-gray-900">
+                        Trade, Earn & Grow with <span class="gradient-text">Crypto Hut</span>
+                    </h1>
+                    
+                    <p class="text-gray-600 text-lg mb-8 max-w-xl leading-relaxed">
+                        A secure and powerful platform to trade USDT, manage INRT liquidity, track portfolio, and perform real-time crypto transactions with ease.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <button class="btn-primary text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center space-x-2">
+                            <span>Start Trading</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-secondary px-8 py-4 rounded-xl font-semibold text-lg text-gray-700 flex items-center justify-center space-x-2">
+                            <i class="fas fa-play-circle text-indigo-600"></i>
+                            <span>Watch Demo</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-red-400 border-2 border-white shadow-md"></div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 border-2 border-white shadow-md"></div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-400 border-2 border-white shadow-md"></div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-orange-400 border-2 border-white shadow-md"></div>
+                        </div>
+                        <div>
+                            <p class="text-gray-900 font-semibold">50,000+ Traders</p>
+                            <p class="text-gray-500 text-sm">Trust our platform</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trading Card -->
+                <div class="float-animation">
+                    <div class="bg-white rounded-3xl p-6 max-w-md mx-auto card-shadow border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-lg font-semibold text-gray-800">Quick Trade</span>
+                            <div class="flex space-x-2">
+                                <button id="buyTab" class="px-4 py-1.5 bg-green-100 text-green-600 rounded-lg text-sm font-medium">Buy</button>
+                                <button id="sellTab" class="px-4 py-1.5 bg-gray-100 text-gray-500 rounded-lg text-sm font-medium">Sell</button>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                                <label class="text-gray-500 text-sm">You Pay</label>
+                                <div class="flex items-center justify-between mt-2">
+                                    <input type="number" placeholder="0.00" class="bg-transparent text-2xl font-semibold w-full outline-none text-gray-800" value="1000">
+                                    <div class="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-gray-200">
+                                        <div class="w-6 h-6 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-xs font-bold text-white">IN</div>
+                                        <span class="font-medium text-gray-700">INRT</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center">
+                                <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center border-4 border-white shadow-md">
+                                    <i class="fas fa-exchange-alt text-indigo-600"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                                <label class="text-gray-500 text-sm">You Receive</label>
+                                <div class="flex items-center justify-between mt-2">
+                                    <input type="number" placeholder="0.00" class="bg-transparent text-2xl font-semibold w-full outline-none text-gray-800" value="1000" readonly>
+                                    <div class="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-gray-200">
+                                        <div class="w-6 h-6 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-xs font-bold text-white">₮</div>
+                                        <span class="font-medium text-gray-700">USDT</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-sm text-gray-500 px-2">
+                                <span>Exchange Rate</span>
+                                <span class="text-gray-800 font-medium">1 INRT = 1 USDT</span>
+                            </div>
+                            
+                            <button class="w-full btn-primary text-white py-4 rounded-xl font-semibold text-lg">
+                                Connect Wallet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Stats Section -->
+    <section class="py-16 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 card-hover rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">$125M+</div>
+                    <div class="text-gray-600">Trading Volume</div>
+                </div>
+                <div class="text-center p-6 card-hover rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 border border-green-100">
+                    <div class="text-3xl md:text-4xl font-bold text-green-600 mb-2">50K+</div>
+                    <div class="text-gray-600">Active Users</div>
+                </div>
+                <div class="text-center p-6 card-hover rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100">
+                    <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2">150+</div>
+                    <div class="text-gray-600">Countries</div>
+                </div>
+                <div class="text-center p-6 card-hover rounded-2xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-100">
+                    <div class="text-3xl md:text-4xl font-bold text-cyan-600 mb-2">99.9%</div>
+                    <div class="text-gray-600">Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Everything You Need to <span class="gradient-text">Trade & Earn</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Powerful features designed for both beginners and professional traders.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Buy & Sell USDT -->
+                <div class="bg-white rounded-2xl p-8 card-shadow card-hover border border-gray-100">
+                    <div class="w-16 h-16 feature-icon rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-exchange-alt text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-900">Buy & Sell USDT</h3>
+                    <p class="text-gray-600 leading-relaxed">Trade USDT instantly at the best possible rates. Our P2P platform connects you directly with verified traders.</p>
+                    <a href="#trade" class="inline-flex items-center mt-4 text-indigo-600 font-medium hover:text-indigo-700">
+                        Start Trading <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- INRT Liquidity -->
+                <div class="bg-white rounded-2xl p-8 card-shadow card-hover border border-gray-100">
+                    <div class="w-16 h-16 feature-icon rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-water text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-900">INRT Liquidity</h3>
+                    <p class="text-gray-600 leading-relaxed">Add liquidity and earn rewards on your holdings. Participate in our liquidity pool with escrow protection.</p>
+                    <a href="#liquidity" class="inline-flex items-center mt-4 text-purple-600 font-medium hover:text-purple-700">
+                        Add Liquidity <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Secure Wallet -->
+                <div class="bg-white rounded-2xl p-8 card-shadow card-hover border border-gray-100">
+                    <div class="w-16 h-16 feature-icon rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-900">Secure Wallet</h3>
+                    <p class="text-gray-600 leading-relaxed">Powered by Tatum.io for maximum security. Your assets are protected with enterprise-grade infrastructure.</p>
+                    <a href="#wallet" class="inline-flex items-center mt-4 text-green-600 font-medium hover:text-green-700">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- P2P Trading Section -->
+    <section id="trade" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">P2P Trading Platform</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Trade directly with other users. Our escrow system ensures safe and secure transactions for both buyers and sellers.</p>
+            </div>
+            
+            <!-- P2P Orders Table -->
+            <div class="bg-white rounded-2xl card-shadow border border-gray-100 overflow-hidden">
+                <div class="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50">
+                    <div class="flex items-center space-x-3">
+                        <button class="px-5 py-2.5 bg-green-100 text-green-600 rounded-xl font-medium">Buy USDT</button>
+                        <button class="px-5 py-2.5 bg-gray-100 text-gray-500 rounded-xl font-medium hover:bg-gray-200">Sell USDT</button>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <select class="bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-600 focus:outline-none focus:border-indigo-300">
+                            <option>All Payment Methods</option>
+                            <option>Bank Transfer</option>
+                            <option>UPI</option>
+                            <option>PayTM</option>
+                        </select>
+                        <input type="text" placeholder="Amount" class="bg-white border border-gray-200 rounded-xl px-4 py-2.5 w-32 text-sm focus:outline-none focus:border-indigo-300">
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr class="text-left text-gray-500 text-sm">
+                                <th class="px-6 py-4 font-medium">Advertiser</th>
+                                <th class="px-6 py-4 font-medium">Price</th>
+                                <th class="px-6 py-4 font-medium">Available/Limit</th>
+                                <th class="px-6 py-4 font-medium">Payment</th>
+                                <th class="px-6 py-4 font-medium">Trade</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center font-bold text-white">JD</div>
+                                        <div>
+                                            <div class="font-medium text-gray-900">JohnDoe</div>
+                                            <div class="text-sm text-gray-500">98.5% • 1,234 orders</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-green-600 font-semibold">1.00 INRT</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-gray-900">5,000 USDT</div>
+                                    <div class="text-sm text-gray-500">100 - 5,000 USDT</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2.5 py-1 bg-blue-100 text-blue-600 rounded-lg text-xs font-medium">Bank Transfer</span>
+                                        <span class="px-2.5 py-1 bg-purple-100 text-purple-600 rounded-lg text-xs font-medium">UPI</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">Buy</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-red-400 rounded-full flex items-center justify-center font-bold text-white">SK</div>
+                                        <div>
+                                            <div class="font-medium text-gray-900">SarahK</div>
+                                            <div class="text-sm text-gray-500">99.2% • 2,567 orders</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-green-600 font-semibold">1.01 INRT</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-gray-900">12,500 USDT</div>
+                                    <div class="text-sm text-gray-500">500 - 10,000 USDT</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-600 rounded-lg text-xs font-medium">PayTM</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">Buy</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center font-bold text-white">MR</div>
+                                        <div>
+                                            <div class="font-medium text-gray-900">MikeRoss</div>
+                                            <div class="text-sm text-gray-500">97.8% • 890 orders</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-green-600 font-semibold">0.99 INRT</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-gray-900">8,200 USDT</div>
+                                    <div class="text-sm text-gray-500">200 - 8,000 USDT</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2.5 py-1 bg-blue-100 text-blue-600 rounded-lg text-xs font-medium">Bank Transfer</span>
+                                        <span class="px-2.5 py-1 bg-purple-100 text-purple-600 rounded-lg text-xs font-medium">UPI</span>
+                                        <span class="px-2.5 py-1 bg-green-100 text-green-600 rounded-lg text-xs font-medium">PayTM</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">Buy</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="p-4 border-t border-gray-100 text-center bg-gray-50">
+                    <button class="text-indigo-600 hover:text-indigo-700 font-medium">View All Offers <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Become a Merchant Section -->
+    <section id="merchant" class="py-20 bg-gradient-to-br from-amber-50 to-orange-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center space-x-2 merchant-gradient rounded-full px-4 py-2 mb-6">
+                        <i class="fas fa-crown text-amber-700"></i>
+                        <span class="text-sm font-medium text-amber-800">Premium Benefits</span>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Become a <span class="text-amber-600">Verified Merchant</span></h2>
+                    
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Unlock exclusive benefits and higher trading limits. Verified merchants enjoy premium features, priority support, and enhanced visibility on our platform.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-amber-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Higher Trading Limits</h4>
+                                <p class="text-gray-600 text-sm">Unlock up to $100,000 daily trading volume</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-star text-amber-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Verified Badge</h4>
+                                <p class="text-gray-600 text-sm">Build trust with a verified merchant badge</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-percentage text-amber-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Lower Fees</h4>
+                                <p class="text-gray-600 text-sm">Enjoy reduced trading fees starting from 0.05%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary text-white px-8 py-4 rounded-xl font-semibold text-lg">
+                        Apply for Merchant <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <!-- Merchant Card -->
+                <div class="bg-white rounded-3xl p-8 card-shadow border border-amber-100">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-store text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Merchant Program</h3>
+                        <p class="text-gray-500 mt-2">Join 500+ verified merchants</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                            <span class="text-gray-600">Daily Limit</span>
+                            <span class="font-semibold text-gray-900">Up to $100,000</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                            <span class="text-gray-600">Trading Fee</span>
+                            <span class="font-semibold text-green-600">0.05%</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                            <span class="text-gray-600">Priority Support</span>
+                            <span class="font-semibold text-gray-900">24/7 Dedicated</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                            <span class="text-gray-600">Withdrawal Time</span>
+                            <span class="font-semibold text-gray-900">Instant</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Liquidity Section -->
+    <section id="liquidity" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="secure-badge inline-flex items-center space-x-2 rounded-full px-4 py-2 mb-6">
+                        <i class="fas fa-shield-alt text-green-700"></i>
+                        <span class="text-sm font-medium text-green-800">Escrow Protected</span>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Purchase INRT from <span class="text-green-600">Liquidity Pool</span></h2>
+                    
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Get INRT tokens directly from our secure liquidity pool. All transactions are protected by our smart contract escrow system, ensuring safe and instant settlements.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-lock text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Escrow Protection</h4>
+                                <p class="text-gray-600 text-sm">Funds are held in smart contract escrow until both parties confirm.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-bolt text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Instant Settlement</h4>
+                                <p class="text-gray-600 text-sm">Get your INRT tokens instantly once payment is confirmed.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-percentage text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Best Rates</h4>
+                                <p class="text-gray-600 text-sm">Competitive rates with minimal fees directly from the pool.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Liquidity Purchase Card -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-6 border border-green-100 card-shadow">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Buy INRT</h3>
+                        <div class="flex items-center space-x-2 text-sm text-green-600 bg-green-100 px-3 py-1.5 rounded-full">
+                            <span class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+                            <span class="font-medium">Pool Active</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-4 mb-4 border border-green-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-500 text-sm">Available Liquidity</span>
+                            <span class="text-green-600 font-semibold">1,250,000 INRT</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-400 to-emerald-500 h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-gray-500 text-sm mb-2 block">Amount to Purchase</label>
+                            <div class="bg-white rounded-xl p-4 flex items-center justify-between border border-gray-200">
+                                <input type="number" placeholder="Enter amount" class="bg-transparent text-xl font-semibold w-full outline-none text-gray-800" id="inrtAmount" value="1000">
+                                <span class="text-indigo-600 font-medium ml-4">INRT</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="text-gray-500 text-sm mb-2 block">You Pay</label>
+                            <div class="bg-white rounded-xl p-4 flex items-center justify-between border border-gray-200">
+                                <span class="text-xl font-semibold text-gray-800" id="payAmount">₹83,000</span>
+                                <span class="text-green-600 font-medium">INR</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm px-2">
+                            <span class="text-gray-500">Rate</span>
+                            <span class="text-gray-800 font-medium">1 INRT = ₹83.00</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm px-2">
+                            <span class="text-gray-500">Platform Fee</span>
+                            <span class="text-gray-800 font-medium">0.5%</span>
+                        </div>
+                        
+                        <button class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-4 rounded-xl font-semibold text-lg transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Purchase INRT</span>
+                        </button>
+                        
+                        <p class="text-center text-gray-500 text-xs">
+                            <i class="fas fa-shield-alt mr-1"></i>
+                            Protected by Escrow Smart Contract
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Secure Wallet Section -->
+    <section id="wallet" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Secure Wallet <span class="gradient-text">Powered by Tatum.io</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Enterprise-grade security for your digital assets. Your funds are protected by industry-leading infrastructure.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 card-shadow card-hover border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-key text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Multi-Sig</h3>
+                    <p class="text-gray-600 text-sm">Multi-signature authentication for enhanced security</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 card-shadow card-hover border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-snowflake text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Cold Storage</h3>
+                    <p class="text-gray-600 text-sm">95% of funds stored in offline cold wallets</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 card-shadow card-hover border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-fingerprint text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Biometric Auth</h3>
+                    <p class="text-gray-600 text-sm">Face ID & fingerprint authentication support</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 card-shadow card-hover border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-cyan-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-cyan-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Insurance</h3>
+                    <p class="text-gray-600 text-sm">Assets insured up to $100M against breaches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- How It Works Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Start trading in just a few simple steps. Our platform makes P2P crypto trading easy and secure.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center relative step-line">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        <i class="fas fa-user-plus text-2xl text-indigo-600"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-lg">1</div>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Create Account</h3>
+                    <p class="text-gray-600 text-sm">Sign up and complete KYC verification</p>
+                </div>
+                
+                <div class="text-center relative step-line">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        <i class="fas fa-coins text-2xl text-green-600"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-lg">2</div>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Get INRT</h3>
+                    <p class="text-gray-600 text-sm">Purchase INRT from liquidity pool</p>
+                </div>
+                
+                <div class="text-center relative step-line">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        <i class="fas fa-exchange-alt text-2xl text-purple-600"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-lg">3</div>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Trade P2P</h3>
+                    <p class="text-gray-600 text-sm">Buy or sell USDT with INRT</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        <i class="fas fa-wallet text-2xl text-cyan-600"></i>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-cyan-600 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-lg">4</div>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2 text-gray-900">Withdraw</h3>
+                    <p class="text-gray-600 text-sm">Withdraw crypto or convert to fiat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-indigo-600 to-purple-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Start Trading?</h2>
+                <p class="text-indigo-200 mb-8 text-lg">Join thousands of traders who trust Crypto Hut for secure P2P cryptocurrency trading.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-indigo-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-semibold text-lg transition-all shadow-lg">
+                        Create Free Account
+                    </button>
+                    <button class="border-2 border-white/30 text-white hover:bg-white/10 px-8 py-4 rounded-xl font-semibold text-lg transition-all">
+                        Contact Sales
+                    </button>
+                </div>
+                
+                <div class="flex items-center justify-center flex-wrap gap-6 mt-10 text-sm text-indigo-200">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                        <span>No hidden fees</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                        <span>Instant verification</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                        <span>24/7 support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-home text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">Crypto Hut</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">A secure and powerful platform to trade USDT, manage INRT liquidity, and perform real-time crypto transactions.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">P2P Trading</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Liquidity Pool</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">INRT Token</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Secure Wallet</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Trading Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Status</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AML Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Risk Disclosure</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between">
+                <p class="text-gray-400 text-sm">© 2024 Crypto Hut. All rights reserved.</p>
+                <div class="flex items-center space-x-2 mt-4 md:mt-0">
+                    <span class="text-gray-500 text-sm">Powered by</span>
+                    <span class="text-indigo-400 font-semibold">Tatum.io</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+        
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+        
+        // Close menu when clicking links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Buy/Sell Tab Toggle
+        const buyTab = document.getElementById('buyTab');
+        const sellTab = document.getElementById('sellTab');
+        
+        buyTab.addEventListener('click', () => {
+            buyTab.className = 'px-4 py-1.5 bg-green-100 text-green-600 rounded-lg text-sm font-medium';
+            sellTab.className = 'px-4 py-1.5 bg-gray-100 text-gray-500 rounded-lg text-sm font-medium';
+        });
+        
+        sellTab.addEventListener('click', () => {
+            sellTab.className = 'px-4 py-1.5 bg-red-100 text-red-600 rounded-lg text-sm font-medium';
+            buyTab.className = 'px-4 py-1.5 bg-gray-100 text-gray-500 rounded-lg text-sm font-medium';
+        });
+        
+        // Liquidity Calculator
+        const inrtAmount = document.getElementById('inrtAmount');
+        const payAmount = document.getElementById('payAmount');
+        const rate = 83; // 1 INRT = 83 INR
+        
+        inrtAmount.addEventListener('input', () => {
+            const amount = parseFloat(inrtAmount.value) || 0;
+            const total = amount * rate;
+            payAmount.textContent = '₹' + total.toLocaleString('en-IN');
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
